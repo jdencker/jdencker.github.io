@@ -1,0 +1,46 @@
+direction: down
+vars: {d2-config: {layout-engine: elk}}
+classes: {
+  node: {width: 340; height: 180; style: {fill: "#ffffff"; stroke: "#666666"; border-radius: 0; font-size: 20}}
+  event: {width: 370; height: 200; style: {fill: "#f4f4f4"; stroke: "#666666"; border-radius: 0; font-size: 20}}
+  video: {width: 340; height: 180; style: {fill: "#f4f4f4"; stroke: "#666666"; border-radius: 0; font-size: 20}}
+}
+camera: "Camera nodes\nEvents / status / RTSP" {class: node}
+rf: "RF nodes\nRemote captures" {class: node}
+physical: "IQ5 bridge\nSensor / panel / zone state" {class: node}
+server: Central server — service data paths {
+  style.fill: "#f4f4f4"
+  style.stroke: "#f4f4f4"
+  media: "MediaMTX\nOn-demand video relay" {class: video}
+  registry: "Camera relay API\nCamera event store\nNode registry" {class: node}
+  kismet: "Kismet server\nCapture ingestion" {class: node}
+  console: "WBT Console\nPositions + node status" {class: node}
+  analytics: "RF analytics\nAlerts + camera cues" {class: node}
+  broker: "Mosquitto\nCentral MQTT broker" {class: event; shape: rectangle}
+  fusion: "Fusion service\nSchema validation\nNormalization\nSQLite event store + REST API" {class: event}
+  kismet -> console: "REST + logs"
+  kismet -> analytics: "REST"
+  console -> broker: "MQTT"
+  analytics -> broker: "MQTT"
+  broker -> registry
+  registry -> media: "Node discovery / stream configuration" {style.stroke-dash: 4}
+  broker -> fusion
+}
+operator: "Operator clients\nVideo viewers / event consumers" {class: node}
+future: "Future TAK bridge\nPlanned consumer" {class: node; style.stroke-dash: 4}
+camera -> server.media: "RTSP · pulled when watched" {style.stroke: "#666666"; style.stroke-width: 3}
+camera -> server.broker: "Camera MQTT"
+rf -> server.kismet: "Kismet remote capture"
+physical -> server.broker: "Physical MQTT"
+server.media -> operator: "RTSP / WebRTC" {style.stroke: "#666666"; style.stroke-width: 3}
+server.fusion -> operator: "REST API"
+server.fusion -> future: "Planned feed" {style.stroke-dash: 4}
+
+# Shared monochrome presentation rules.
+style.fill: "#fbfbf9"
+**.style.font-color: "#1a1a1a"
+(** -> **)[*].style.stroke: "#555555"
+(** -> **)[*].style.border-radius: 0
+(** -> **)[*].style.stroke-width: 2
+
+**.style.stroke: "#666666"

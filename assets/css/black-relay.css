@@ -1,0 +1,101 @@
+/* Black Relay extensions to the shared Node Hub case-study layout. */
+.black-relay .case-deck { white-space: normal; }
+.black-relay .case-meta-compact { flex-wrap: wrap; }
+.black-relay .overview-visual { --overview-accent: var(--text); }
+.relay-team {
+  display: grid;
+  grid-template-columns: minmax(150px, .65fr) minmax(0, 2fr);
+  gap: 36px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.relay-team h3 {
+  margin: 0 0 10px;
+  font: 400 25px/1.2 'Newsreader', serif;
+  letter-spacing: -.012em;
+}
+.relay-team p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.relay-role-label {
+  display: table;
+  margin-top: 10px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  letter-spacing: .06em;
+}
+.relay-team-owned { border-bottom-color: var(--line-strong); }
+.relay-diagram { margin: 0; }
+.relay-diagram img { display: block; width: 100%; height: auto; }
+.relay-diagram-scroll { overflow-x: auto; border: 1px solid var(--line); }
+.relay-diagram-scroll img { min-width: 1000px; }
+.relay-diagram figcaption {
+  max-width: 840px;
+  margin-top: 16px;
+  color: var(--faint);
+  font: 11px/1.65 'JetBrains Mono', monospace;
+}
+.relay-architecture-copy { margin-top: 42px; }
+.relay-diagram-central { max-width: 680px; margin: 0 auto; }
+@media (max-width: 760px) {
+  .relay-team { grid-template-columns: 1fr; gap: 14px; }
+  .relay-role-label { display: inline-block; margin: 0 0 0 16px; vertical-align: middle; }
+  .relay-diagram-central { max-width: 100%; }
+}
+
+.relay-timeline .relay-build-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.relay-timeline .relay-field-timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.relay-timeline .tl-num { color: var(--text); }
+.relay-timeline .tl-node { background: var(--text); }
+.relay-timeline-subhead {
+  margin: 44px 0 0;
+  font: 400 25px/1.2 'Newsreader', serif;
+}
+@media (max-width: 760px) {
+  .relay-timeline .relay-build-timeline,
+  .relay-timeline .relay-field-timeline { grid-template-columns: 1fr; }
+}
+
+/* Keep one divider below the Teams heading. */
+.black-relay .relay-teams { border-top: 0; }
+.black-relay .relay-team:first-child { border-top: 0; }
+.black-relay .relay-team > .case-kicker { font-size: 13px; line-height: 1.5; }
+
+.relay-artifact {
+  display: grid;
+  grid-template-columns: minmax(170px, .8fr) minmax(0, 1.6fr) auto;
+  gap: 28px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.relay-artifact:first-child { padding-top: 0; }
+.relay-artifact h3 { margin: 0; font: 400 24px/1.25 'Newsreader', serif; }
+.relay-artifact p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+@media (max-width: 900px) {
+  .relay-artifact { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+  .relay-artifact .case-button { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 760px) {
+  .relay-artifact { grid-template-columns: 1fr; gap: 16px; }
+  .relay-artifact .case-button { grid-column: 1; }
+}
+
+/* Keep the retrospective link with the My Role section. */
+.relay-role-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+.relay-writeup-link { white-space: normal; }
+@media (max-width: 760px) {
+  .relay-role-heading { align-items: flex-start; flex-direction: column; }
+  .relay-writeup-link { text-align: left; }
+}

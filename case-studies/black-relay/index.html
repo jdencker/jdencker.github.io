@@ -3,74 +3,213 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Safehouse Security System — an active Black Relay 2026 build sponsored by Arrowhead Research.">
+    <meta name="description" content="Leading the Detection team for Black Relay 2026: integrating cameras, RF sensing, and physical sensors into a portable safehouse operating stack.">
     <link rel="canonical" href="https://jdencker.github.io/case-studies/black-relay/">
-    <meta property="og:title" content="Safehouse Security System — Black Relay 2026">
-    <meta property="og:description" content="An active Black Relay 2026 build developing a portable, survivable safehouse security and site-awareness system.">
+    <meta property="og:title" content="Black Relay 2026 — Safehouse Security System">
+    <meta property="og:description" content="A systems engineering case study in detection, local awareness, and integration across four teams.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://jdencker.github.io/case-studies/black-relay/">
-    <title>Safehouse Security System — Jonathan Dencker</title>
+    <title>Black Relay 2026 — Safehouse Security System — Jonathan Dencker</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
     <link rel="stylesheet" href="../../assets/css/styles.css">
     <link rel="stylesheet" href="../../assets/css/case-study.css">
+    <link rel="stylesheet" href="../../assets/css/black-relay.css?v=6">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-
     <header class="site-header case-site-header">
       <div class="header-inner case-header-inner">
         <a class="btn-resume case-back" href="../../#work">← Portfolio</a>
+        <nav class="site-nav case-header-nav" aria-label="Case study">
+          <a class="navlinks" href="#overview">Overview</a>
+          <a class="navlinks navsecondary" href="#teams">Teams</a>
+          <a class="navlinks navsecondary" href="#timeline">Timeline</a>
+          <a class="navlinks navsecondary" href="#role">My Role</a>
+          <a class="navlinks" href="#architecture">Architecture</a>
+          <a class="navlinks navsecondary" href="#artifacts">Artifacts</a>
+        </nav>
         <a class="brand case-brand" href="#main-content">
-          <span class="brand-name">Jonathan Dencker</span>
-          <span class="tagline">Systems &amp; Hardware</span>
+          <span class="brand-name">Jon Dencker</span>
+          <span class="tagline">/ Black Relay Case Study</span>
         </a>
       </div>
     </header>
 
-    <main class="case-study" id="main-content" tabindex="-1">
-      <aside class="release-note" aria-label="Project status">
-        <span>Project Status</span>
-        <p>Currently under development as part of the Black Relay 2026 build event.</p>
-      </aside>
-
+    <main class="case-study black-relay" id="main-content" tabindex="-1">
       <header class="case-hero">
-        <div class="eyebrow">Active Build · August—November 2026</div>
-        <h1>
-          <span class="case-title-primary">Safehouse Security System</span>
-        </h1>
-        <p class="case-deck stub-deck">Developing a portable, survivable security and site-awareness system for temporary safehouse operations.</p>
-
+        <div class="eyebrow">Case Study · August—November 2026</div>
+        <h1><span class="case-title-primary">Black Relay 2026</span></h1>
+        <p class="case-deck">A Portable, Rapidly Deployable Safehouse Security System for the Modern Operational Environment</p>
         <dl class="case-meta-compact">
-          <div>
-            <dt>Sponsor</dt>
-            <dd><a href="https://arrowheadresearch.org/black-relay/" target="_blank" rel="noopener noreferrer">Arrowhead Research ↗</a></dd>
-          </div>
-          <div>
-            <dt>Kickoff</dt>
-            <dd>August 15, 2026</dd>
-          </div>
-          <div>
-            <dt>Culmination</dt>
-            <dd>November 21, 2026</dd>
-          </div>
+          <div><dt>Sponsor</dt><dd><a href="https://arrowheadresearch.org/" target="_blank" rel="noopener noreferrer">Arrowhead Research ↗</a></dd></div>
+          <div><dt>Event</dt><dd><a href="https://arrowheadresearch.org/black-relay/" target="_blank" rel="noopener noreferrer">Black Relay 2026 ↗</a></dd></div>
+          <div><dt>Role</dt><dd>Detection Team Lead</dd></div>
         </dl>
       </header>
 
-      <section class="case-section stub-status" aria-labelledby="status-title">
-        <div class="case-section-heading">
-          <h2 id="status-title">Case Study in Progress</h2>
+      <section class="case-section overview-visual" id="overview" aria-labelledby="overview-title">
+        <div class="case-section-heading"><h2 id="overview-title">Overview</h2></div>
+        <div class="overview-grid">
+          <article class="overview-column">
+            <div class="overview-label"><span class="overview-number">01</span><span class="overview-category">Context</span><span class="overview-tick" aria-hidden="true"></span></div>
+            <h3 class="overview-lede">A broader threat picture across varied environments.</h3>
+            <ul class="overview-list">
+              <li>A temporary safehouse may operate anywhere, with varying—and potentially unreliable—access to power, connectivity, and suitable installation space.</li>
+              <li>Site awareness must account for physical intrusion and activity in the surrounding rf-spectrum.</li>
+            </ul>
+          </article>
+          <div class="overview-rule" aria-hidden="true"><span></span></div>
+          <article class="overview-column">
+            <div class="overview-label"><span class="overview-number">02</span><span class="overview-category">Problem</span><span class="overview-tick" aria-hidden="true"></span></div>
+            <h3 class="overview-lede">Modern detection in a discreet, portable footprint.</h3>
+            <ul class="overview-list">
+              <li>The system must fit in carry-on luggage, remain inconspicuous in transit, and be straightforward to install and remove.</li>
+              <li>It must detect physical intrusion while monitoring Wi-Fi and other RF activity that could indicate nearby adversaries, including drone activity.</li>
+            </ul>
+          </article>
+          <div class="overview-rule" aria-hidden="true"><span></span></div>
+          <article class="overview-column">
+            <div class="overview-label"><span class="overview-number">03</span><span class="overview-category">Approach</span><span class="overview-tick" aria-hidden="true"></span></div>
+            <h3 class="overview-lede">Modular sensing with local processing.</h3>
+            <ul class="overview-list">
+              <li>Combine cameras, physical sensors, and distributed RF sensing through shared event interfaces.</li>
+              <li>Coordinate enclosure and power design, resilient networking, and operator devices so the system can adapt to different sites and remain useful without dependable backhaul.</li>
+            </ul>
+          </article>
         </div>
+      </section>
 
+      <section class="case-section" id="teams" aria-labelledby="teams-title">
+        <div class="case-section-heading"><h2 id="teams-title">Four Teams, One Operating Stack</h2></div>
+        <div class="relay-teams">
+          <article class="relay-team">
+            <div class="case-kicker">01 / Fabrication</div>
+            <div><h3>Enclosures &amp; Power</h3><p>Made the system physically fieldable: enclosures, mounting, packaging, and power integration. The focus was a kit that could be carried, assembled, serviced, and recovered.</p></div>
+          </article>
+          <article class="relay-team">
+            <div class="case-kicker">02 / Survivability</div>
+            <div><h3>Network &amp; Backhaul Resiliency</h3><p>Provided the network and resilient backhaul connecting the system. Local connectivity and changing external links had to support continued operation as conditions degraded.</p></div>
+          </article>
+          <article class="relay-team relay-team-owned">
+            <div class="case-kicker">03 / Detection<span class="chip relay-role-label">My team</span></div>
+            <div><h3>Sensing &amp; Site Awareness</h3><p>I led the team responsible for camera, RF, and physical sensing, and the services that brought their outputs into a common event feed. Our interfaces connected the field hardware to the operator-facing system.</p></div>
+          </article>
+          <article class="relay-team">
+            <div class="case-kicker">04 / TAK</div>
+            <div><h3>End User Devices</h3><p>Focused on the operator’s end user devices and TAK workflows: how site status, alerts, and system health would be presented and used. This was the interface between the technical stack and the people operating it.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tl relay-timeline" id="timeline" aria-labelledby="timeline-title">
+        <div class="tl-head"><h2 id="timeline-title">Project Timeline</h2><div class="tl-span">August—November 2026</div></div>
+        <div class="tl-grid relay-build-timeline">
+          <article class="tl-stage">
+            <div class="tl-meta"><span class="tl-date">August 1</span></div>
+            <div class="tl-axis" aria-hidden="true"><span class="tl-node"></span><span class="tl-line"></span></div>
+            <h3>Named Detection Team Lead</h3>
+            <p>I began reaching out to contributors around August 1, setting the effort in motion before the formal kickoff.</p>
+          </article>
+          <article class="tl-stage">
+            <div class="tl-meta"><span class="tl-date">August 15</span></div>
+            <div class="tl-axis" aria-hidden="true"><span class="tl-node"></span><span class="tl-line"></span></div>
+            <h3>Project Kickoff</h3>
+            <p>The team held its kickoff on August 15.</p>
+          </article>
+          <article class="tl-stage">
+            <div class="tl-meta"><span class="tl-date">September 15</span></div>
+            <div class="tl-axis" aria-hidden="true"><span class="tl-node"></span><span class="tl-line"></span></div>
+            <h3>Architecture &amp; BOM Pitch</h3>
+            <p>Presented the proposed detection architecture and bill of materials on Tuesday, September 15.</p>
+          </article>
+        </div>
+        <h3 class="relay-timeline-subhead">Field Event · November 19–22</h3>
+        <div class="tl-grid relay-field-timeline">
+          <article class="tl-stage">
+            <div class="tl-meta"><span class="tl-date">November 19</span></div>
+            <div class="tl-axis" aria-hidden="true"><span class="tl-node"></span><span class="tl-line"></span></div>
+            <h3>Travel to Southern Pines</h3>
+            <p>Traveled to Southern Pines, North Carolina, for the field event.</p>
+          </article>
+          <article class="tl-stage">
+            <div class="tl-meta"><span class="tl-date">November 20</span></div>
+            <div class="tl-axis" aria-hidden="true"><span class="tl-node"></span><span class="tl-line"></span></div>
+            <h3>System Integration</h3>
+            <p>A day dedicated to bringing the subsystems together as one operating stack.</p>
+          </article>
+          <article class="tl-stage">
+            <div class="tl-meta"><span class="tl-date">November 21</span></div>
+            <div class="tl-axis" aria-hidden="true"><span class="tl-node"></span><span class="tl-line"></span></div>
+            <h3>Field Setup &amp; Stress Testing</h3>
+            <p>The day focused on setting up the system in the field and stress testing it, and culminated in a full red-team exploitation test event.</p>
+          </article>
+          <article class="tl-stage">
+            <div class="tl-meta"><span class="tl-date">November 22</span></div>
+            <div class="tl-axis" aria-hidden="true"><span class="tl-node"></span><span class="tl-line"></span></div>
+            <h3>Return Travel</h3>
+            <p>Traveled home following the field event.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" id="role" aria-labelledby="role-title">
+        <div class="case-section-heading relay-role-heading">
+          <h2 id="role-title">My Role as Detection Team Lead</h2>
+          <a class="case-button relay-writeup-link" href="./retrospective/">Read my full write-up and lessons learned →</a>
+        </div>
         <div class="case-copy-grid">
-          <p class="case-lead">The project kicked off on August 15, 2026 and culminates on November 21, 2026.</p>
+          <p class="case-lead">My responsibility was to help independently developed subsystems become one coherent detection stack.</p>
           <div class="case-prose">
-            <p>The system is actively being designed and built. Details will be published as the work develops and decisions move from early concepts into tested hardware and software.</p>
-            <p>A project timeline and architecture diagram will be added here as soon as they are ready.</p>
+            <p>I led a distributed volunteer team working across cameras, RF sensing, physical sensors, and event fusion. Contributors owned individual subsystems. My role centered on team coordination, cross-subsystem decisions, and the integration boundaries between their work.</p>
+            <p>That meant keeping the architecture understandable across several machines: what ran on field nodes, what ran centrally, and how events moved between them. Message contracts, deployment boundaries, and a shared understanding of system behavior mattered as much as the implementation inside each component.</p>
+            <p>This was my first time leading a team where each member was developing their assigned part of the system with their own agentic workflow. One of my takeaways was that the architecture, shared expectations, and key decisions need to be documented in a way that both people and agents can understand and build on. My complete write-up, linked above, includes more detail about the build and lessons learned.</p>
           </div>
         </div>
+      </section>
 
-        <div class="stub-callout" role="note">
-          <strong>Check back to follow the project as it progresses.</strong>
+
+
+      <section class="case-section" id="architecture" aria-labelledby="architecture-title">
+        <div class="case-section-heading"><h2 id="architecture-title">Detection System Architecture</h2></div>
+        <p class="case-lead architecture-intro">Camera, RF, and physical sensors provided complementary views of the site. Central services combined their outputs for operators, with live video available on demand.</p>
+        <figure class="relay-diagram">
+          <section class="relay-diagram-scroll" tabindex="0" aria-label="Detection system architecture diagram; scroll horizontally on smaller screens">
+            <img src="../../assets/images/black-relay/detection-overview.svg?v=straight" alt="Camera kits send video to MediaMTX and events to central processing. RF nodes send remote captures, and the physical sensor bridge publishes events. Operator clients receive live video and a normalized event feed." width="2226" height="896" loading="lazy">
+          </section>
+        </figure>
+      </section>
+
+      <section class="case-section" id="central-server" aria-labelledby="central-title">
+        <div class="case-section-heading"><h2 id="central-title">Inside the Central Server</h2></div>
+        <p class="case-lead architecture-intro">The central server brought together events from different sensors through a common interface and relayed camera video through a single network endpoint, reducing integration friction in a fast-paced build environment.</p>
+        <figure class="relay-diagram relay-diagram-central">
+          <img src="../../assets/images/black-relay/central-server.svg" alt="RF captures enter Kismet, which feeds the WBT Console and RF analytics. Their MQTT messages join camera and physical sensor events at Mosquitto. The broker feeds fusion and the camera relay API. MediaMTX serves video separately. A future TAK bridge is shown as a planned consumer." width="1331" height="2617" loading="lazy">
+        </figure>
+      </section>
+
+      <section class="case-section" id="artifacts" aria-labelledby="artifacts-title">
+        <div class="case-section-heading"><h2 id="artifacts-title">Project Artifacts</h2></div>
+        <div class="relay-artifacts">
+          <article class="relay-artifact">
+            <h3>Source Code</h3>
+            <p>The public Black Relay repository contains subsystem code, deployment configuration, message contracts, and technical documentation.</p>
+            <a class="case-button" href="https://github.com/Arrowhead-Research/black-relay-2026" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+          </article>
+          <article class="relay-artifact">
+            <h3>Technical Retrospective</h3>
+            <p>A technical journal on agent-first documentation, coordinating integration, and preparing a system for field employment.</p>
+            <a class="case-button" href="./retrospective/">Read the writeup →</a>
+          </article>
+          <article class="relay-artifact">
+            <h3>Architecture &amp; Bill of Materials</h3>
+            <p>The original five-slide detection proposal, including subsystem architecture and estimated hardware costs. This is a planning artifact, not an as-built inventory or final expenditure report.</p>
+            <a class="case-button" href="../../assets/downloads/black-relay/detection-architecture-bom.pdf" target="_blank" rel="noopener noreferrer">View proposal · PDF ↗</a>
+          </article>
+          <article class="relay-artifact">
+            <h3>Customer Requirements</h3>
+            <p>The original customer requirement document defines the safehouse scenario, sensing requirements, portability constraints, and expectations for resilience and recovery.</p>
+            <a class="case-button" href="../../assets/downloads/black-relay/customer-requirements.pdf" target="_blank" rel="noopener noreferrer">View requirements · PDF ↗</a>
+          </article>
         </div>
       </section>
     </main>
@@ -78,20 +217,12 @@
     <footer class="site-footer">
       <div class="foot-inner">
         <div class="foot-top">
-          <div>
-            <div class="foot-label">Continue exploring</div>
-            <a class="foot-mail" href="../../#work">← Return to selected work</a>
-          </div>
-          <div class="case-footer-meta">
-            <span>Jonathan Dencker</span>
-            <span>Black Relay 2026</span>
-          </div>
+          <div><div class="foot-label">Continue exploring</div><a class="foot-mail" href="../../#work">← Return to selected work</a></div>
+          <div class="case-footer-meta"><span>Jonathan Dencker</span><span>Black Relay 2026</span></div>
         </div>
-        <div class="foot-bottom">
-          <span>© 2026 Jonathan Dencker</span>
-          <span>Project currently under development</span>
-        </div>
+        <div class="foot-bottom"><span>© 2026 Jonathan Dencker</span><span>Detection Team Case Study</span></div>
       </div>
     </footer>
+    <script type="module" src="../../assets/js/scrollspy.js"></script>
   </body>
 </html>

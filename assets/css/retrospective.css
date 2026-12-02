@@ -1,0 +1,34 @@
+/* Long-form reading layout; typography and colors follow the portfolio. */
+.retrospective-header .header-inner { max-width: 1140px; }
+.retrospective-header .brand { margin-left: auto; }
+.retrospective-main { max-width: 1140px; padding-bottom: 84px; }
+.retrospective-hero { max-width: 840px; }
+.retrospective-hero h1 { max-width: 840px; }
+.retrospective-byline { margin: 22px 0 0; color: var(--faint); font: 11px/1.6 'JetBrains Mono', monospace; }
+.retrospective-layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 64px; align-items: start; margin-top: 30px; }
+.retrospective-contents { position: sticky; top: 100px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 16px 0; white-space: normal; }
+.retrospective-contents-label { margin-bottom: 8px; color: var(--faint); font: 10px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.retrospective-contents .navlinks { display: block; font-size: 13px; line-height: 1.5; }
+.retrospective-contents .navlinks.is-active { font-weight: 600; }
+.retrospective-prose { min-width: 0; }
+.retrospective-prose section { scroll-margin-top: 100px; }
+.retrospective-prose section + section { margin-top: 54px; padding-top: 30px; border-top: 1px solid var(--line-strong); }
+.retrospective-prose h2 { margin: 0 0 26px; font: 400 clamp(27px, 3vw, 34px)/1.2 'Newsreader', serif; letter-spacing: -.015em; text-wrap: pretty; }
+.retrospective-prose p { margin: 0 0 24px; color: var(--muted); font-size: 17px; line-height: 1.85; }
+.retrospective-prose a { color: var(--text); text-underline-offset: 4px; }
+.retrospective-prose code { font: .85em 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+.retrospective-return { margin-top: 42px !important; padding-top: 24px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .retrospective-layout { grid-template-columns: 1fr; gap: 32px; }
+  .retrospective-contents { position: static; flex-direction: row; flex-wrap: wrap; gap: 12px 24px; border-block: 1px solid var(--line); }
+  .retrospective-contents-label { flex-basis: 100%; margin: 0; }
+  .retrospective-prose { max-width: 720px; }
+}
+@media (max-width: 760px) {
+  .retrospective-main { padding-inline: 22px; }
+  .retrospective-prose p { font-size: 16px; line-height: 1.8; }
+}
+.retrospective-prose .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}

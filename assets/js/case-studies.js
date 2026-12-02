@@ -3,6 +3,12 @@
 // relationship between a case study and its public GitHub repositories.
 export const caseStudies = [
   {
+    slug: "black-relay",
+    title: "Black Relay",
+    path: "/case-studies/black-relay/",
+    repos: ["Arrowhead-Research/black-relay-2026"],
+  },
+  {
     slug: "node-hub",
     title: "Node Hub",
     path: "/case-studies/node-hub/",
@@ -21,5 +27,5 @@ export const caseStudies = [
 ];
 
 export function caseStudiesForRepo(repoName) {
-  return caseStudies.filter(({ repos }) => repos.includes(repoName));
+  return caseStudies.filter(({ repos }) => repos.some((name) => name.toLowerCase() === repoName.toLowerCase()));
 }

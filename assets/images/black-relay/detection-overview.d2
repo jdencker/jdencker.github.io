@@ -1,0 +1,47 @@
+direction: right
+grid-columns: 3
+horizontal-gap: 320
+vars: {d2-config: {layout-engine: elk}}
+classes: {
+  node: {width: 400; height: 180; style: {fill: "#ffffff"; stroke: "#666666"; border-radius: 0; font-size: 20}}
+  central: {width: 440; height: 300; style: {fill: "#f4f4f4"; stroke: "#666666"; border-radius: 0; font-size: 20}}
+}
+edge: Edge Sensing {
+  grid-columns: 1
+  grid-gap: 24
+  style.fill: "#f4f4f4"
+  style.stroke: "#666666"
+  camera: "Camera kits\nReolink + Pi 5 + Hailo\nFrigate detection / local recording" {class: node}
+  rf: "RF nodes\nWi-Fi / Bluetooth / TPMS\nRemote capture" {class: node}
+  physical: "Physical sensors\nDoor / window / motion / glass break\nIQ5 panel + read-only bridge" {class: node}
+}
+server: Central Server {
+  grid-columns: 1
+  grid-gap: 24
+  style.fill: "#f4f4f4"
+  style.stroke: "#666666"
+  video: "Video relay\nMediaMTX" {class: central}
+  events: "Event processing\nRF services + MQTT broker + fusion\nValidate / normalize / store" {class: central}
+}
+operator: Operator View {
+  grid-columns: 1
+  grid-gap: 24
+  style.fill: "#f4f4f4"
+  style.stroke: "#666666"
+  spacer_above: "" {width: 400; height: 180; style.opacity: 0}
+  clients: "Operator clients\nLive video + normalized event feed" {class: node}
+  spacer_below: "" {width: 400; height: 180; style.opacity: 0}
+}
+edge.camera -> server.video: "RTSP · pulled on demand" {style.stroke: "#666666"; style.stroke-width: 3}
+edge.camera -> server.events: "MQTT · detections + status"
+edge.rf -> server.events: "Kismet remote capture"
+edge.physical -> server.events: "MQTT · sensor + panel state"
+server.video -> operator.clients: "RTSP / WebRTC" {style.stroke: "#666666"; style.stroke-width: 3}
+server.events -> operator.clients: "REST API · events + health"
+
+# Shared monochrome presentation rules.
+style.fill: "#fbfbf9"
+**.style.font-color: "#1a1a1a"
+(** -> **)[*].style.stroke: "#555555"
+(** -> **)[*].style.border-radius: 0
+(** -> **)[*].style.stroke-width: 2
