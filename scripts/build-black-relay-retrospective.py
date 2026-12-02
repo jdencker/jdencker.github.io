@@ -23,7 +23,6 @@ out='''<!DOCTYPE html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
     <meta name="description" content="Jonathan Dencker’s Black Relay 2026 technical journal on agent-first documentation, remote-team integration, and preparing a safehouse system for deployment.">
     <title>Building the Black Relay Detection Stack — Jonathan Dencker</title>
     <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg">
@@ -35,7 +34,7 @@ out='''<!DOCTYPE html>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header retrospective-header">
       <div class="header-inner">
-        <a class="btn-resume" href="../">← Black Relay</a>
+        <a class="btn-resume" href="../">← Black Relay 2026</a>
         <a class="brand" href="#main-content"><span class="brand-name">Jon Dencker</span></a>
       </div>
     </header>
@@ -43,7 +42,7 @@ out='''<!DOCTYPE html>
       <header class="case-hero retrospective-hero">
         <div class="eyebrow">Technical Journal · Black Relay 2026</div>
         <h1>Building the Black Relay Detection Stack</h1>
-        <p class="retrospective-byline">Jonathan Dencker · 14 minute read</p>
+        <p class="retrospective-byline">Jonathan Dencker</p>
       </header>
       <div class="retrospective-layout">
         <nav class="site-nav retrospective-contents" aria-label="Article sections">

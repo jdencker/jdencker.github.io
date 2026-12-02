@@ -73,7 +73,7 @@ function createRepoRow(repo) {
   repoLink.textContent = repo.name;
   heading.append(repoLink);
 
-  for (const caseStudy of caseStudiesForRepo(repo.name)) {
+  for (const caseStudy of caseStudiesForRepo(repo.full_name).concat(caseStudiesForRepo(repo.name))) {
     appendBadge(heading, caseStudy.title);
   }
 
@@ -144,15 +144,37 @@ async function fetchPublicRepos() {
     repos.push(...pageOfRepos);
 
     if (pageOfRepos.length < REPOS_PER_PAGE) {
+      const externalRepoNames = featuredRepoNames.filter((name) => name.includes("/"));
+      const externalRepos = await Promise.allSettled(externalRepoNames.map(async (name) => {
+        const response = await fetch(`https://api.github.com/repos/${name}`, {
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!response.ok) {
+          throw new Error(`GitHub API returned ${response.status} for ${name}`);
+        }
+        return response.json();
+      }));
+      for (const result of externalRepos) {
+        if (result.status === "fulfilled") {
+          if (!repos.some((repo) => repo.id === result.value.id)) {
+            repos.push(result.value);
+          }
+        } else {
+          console.warn("Unable to load an external featured repository.", result.reason);
+        }
+      }
       return repos;
     }
   }
 }
 
 function featuredRepos(repos) {
-  const reposByName = new Map(repos.map((repo) => [repo.name, repo]));
+  const reposByName = new Map(repos.flatMap((repo) => [
+    [repo.name.toLowerCase(), repo],
+    [repo.full_name.toLowerCase(), repo],
+  ]));
   return featuredRepoNames
-    .map((repoName) => reposByName.get(repoName))
+    .map((repoName) => reposByName.get(repoName.toLowerCase()))
     .filter(Boolean);
 }
 

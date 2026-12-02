@@ -11,5 +11,5 @@ The renderer supports this article's paragraphs, H1/H2 headings, inline code,
 and Markdown web links. Keep the four H2 sections in their current order;
 the renderer maps them to the section navigation labels and anchors.
 
-The article and case-study page remain marked noindex pending publication review.
+The article and case-study page are published and included in the sitemap.
 Committing this branch does not publish it; the site publishes from main.
