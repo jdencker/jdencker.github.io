@@ -1,10 +1,10 @@
-# Building the Black Relay Detection Stack
+# Lessons Learned from Leading an Agentic-First Team
 
 If you are reading this, I assume you are interested in safehouses, building with AI, or both. Maybe you already know something about either subject. My understanding of safehouses was mostly limited to what I had seen in movies, so getting into the details of building a modern safehouse security system was interesting. Even more interesting was leading a fully remote, asynchronous development team whose members worked primarily through their own AI-driven workflows, on a short deadline.
 
 There is plenty to unpack about both the system and the development experience. But first, I want to explain how I ended up doing this and what Arrowhead Research is trying to accomplish. They have a very cool mission, and I think it deserves some attention up front—before I lose some of you in the technical details.
 
-I found my way to Black Relay through an old Army buddy, Josh Noll. We had been talking about my transition out of the Army and into a technical role in the civilian sector. After a couple of conversations, he brought up Black Relay, which he had participated in the year before. He talked it up and suggested I give it a shot. I had never heard of Arrowhead Research or Black Relay, but I trusted Josh and dove in headfirst, volunteering to lead one of the workstreams.
+I found my way to Black Relay through an old Army buddy. We had been talking about my transition out of the Army and into a technical role in the civilian sector. After a couple of conversations, he brought up Black Relay, which he had participated in the year before. He talked it up and suggested I give it a shot. I had never heard of Arrowhead Research or Black Relay, but I trusted him and dove in headfirst, volunteering to lead one of the workstreams.
 
 You can read [Arrowhead’s official mission statement here](https://arrowheadresearch.org/). In short, they describe their mission as giving military servicemembers the resources, mentorship, and community to turn operational experience and technical curiosity into working solutions. Servicemembers are close to some very specific problems and often have ideas about how to solve them, but they do not necessarily have the equipment, support, or opportunity to try.
 
@@ -12,7 +12,7 @@ After participating in Black Relay, I appreciate that mission more than ever. Bu
 
 First, this kind of event attracts people with technical talent, or at least the interest and ambition to develop it. Many of them already have opportunities to do highly technical work in the military. Whether they can talk about that work is another matter.
 
-In my role at U.S. Army Recruiting Command, I have been fortunate to work on projects I can describe in detail. I can explain the data pipelines and applications I built to help the commanding general understand attrition between signing a contract and arriving at a unit. I can also talk about changing our underlying data processing framework to reduce pipeline latency from six hours to six minutes. While the details here would put my wife to sleep, the fact I can talk about them to future employers is a luxury.
+In my role at U.S. Army Recruiting Command, I have been fortunate to work on projects I can describe in detail: the data pipelines I built and the latency improvements I delivered. While the details here would put my wife to sleep, the fact I can talk about them to future employers is a luxury.
 
 Some servicemembers doing incredibly interesting, innovative, and consequential work cannot discuss the specifics because their work is classified. When it comes time to transition, years of engineering experience can be difficult to explain or demonstrate outside that setting. Arrowhead gives them an opportunity to build something unclassified that they can point to, discuss in detail, and share.
 
@@ -42,9 +42,9 @@ I had built a PowerPoint for people, but never translated it into something thei
 
 One example surfaced as we were employing the camera system. We had used AI to help generate the contract between systems, and that contract included a field describing a camera feed as “stale.” We did not give the field enough attention. The documentation left room for interpretation about what it meant and how a consumer should use it.
 
-The TAK implementation incorporated that field into its logic for deciding which cameras were online. We ended up with cameras appearing offline even though they were online and streaming. We discovered this late, while putting the system into use. There was no time to investigate it fully, but we could still access the camera feeds, so we worked around the issue and kept going.
+The TAK implementation incorporated that field into its logic for deciding which cameras were online. When a feed was marked “stale,” the camera was shown in the operator interface as offline and could not be interacted with, even though it was online and streaming. We discovered this late, while putting the system into use. We were able to build a workaround: operators could access the RTSP streams directly, regardless of “stale” status, so we kept full use of the cameras and kept going.
 
-We did not complete a root-cause analysis, so I cannot attribute the behavior to a specific implementation decision. But it exposed a weakness in how we had documented the contract. The human understanding of the system had not been captured precisely enough to constrain the agents implementing it.
+The behavior exposed a weakness in how we had documented the contract. The human understanding of the system had not been captured precisely enough to constrain the agents implementing it.
 
 “Stale” sounds straightforward until another system has to make an operational decision from it. Was the status update old? Was the video unavailable? Had there simply been no recent detection? Should any of those conditions make a camera appear offline?
 
@@ -52,7 +52,7 @@ A schema can tell an agent that a field is a Boolean. It cannot, by itself, expl
 
 Next time, I would build more of the architectural context into the repository before parallel development got underway. That would include diagrams maintained in Mermaid or D2, a prepared top-level `AGENTS.md`, and contracts with explicit definitions and examples of expected behavior. The slides would still have a purpose, but they would point back to material that contributors and their agents could use during development.
 
-For many of you who work frequently with agentic workflows, this may seem obvious. My primary goal was to document the decisions and boundaries without being too prescriptive about people’s workflows. I think the distinction I was missing is that prescribing and limiting a human workflow can feel annoying, while prescribing and limiting an agentic workflow is more likely to be seen as “optimal” than simply letting an agent lose time trying to solve a problem on its own.
+For many of you who work frequently with agentic workflows, this may seem obvious. My primary goal was to document the decisions and boundaries without being too prescriptive about people’s workflows. The distinction I was missing is that people and agents experience constraints differently. Prescribing a human’s workflow can feel like micromanagement. Prescribing an agent’s workflow is optimization: clear context and firm boundaries keep it from losing time re-deriving decisions we had already made.
 
 I would also make oversight more deliberate. A team-level agentic reviewer could examine changes across subsystems, with a wider view than an agent implementing one component. Quality gates could check that publishers and consumers still agree on their contracts and that changes respect the intended development boundaries.
 
