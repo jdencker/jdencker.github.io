@@ -1,4 +1,4 @@
-import { caseStudies, caseStudiesForRepo } from "./case-studies.js";
+import { caseStudies, caseStudiesForRepo } from "./case-studies.js?v=b332bf85ba83";
 
 const GITHUB_USER = "jdencker";
 const REPOS_PER_PAGE = 100;
