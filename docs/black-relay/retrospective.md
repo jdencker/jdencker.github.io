@@ -36,7 +36,7 @@ Overall, it was a great event. We got the system working and even caught the red
 
 Deliberate documentation has always been part of leading a technical team. My first lesson from Black Relay was about what that documentation needs to look like when contributors are each developing through their own agentic workflows.
 
-As an internal team and as a project team, we made architectural decisions and communicated them in typical ways I have seen used in project management in the past -- so I thought I was doing everything right. We built PowerPoint slides showing the proposed system, subsystem responsibilities, and interfaces. Those were useful for making decisions when everyone was on a call and to document the design and decisions. What I underestimated was the distance between a person understanding a presentation and that person’s agent having the context needed to implement its part consistently.
+As an internal team and as a project team, we made architectural decisions and communicated them in typical ways I have seen used in project management in the past -- so I thought I was doing everything right. We built PowerPoint slides showing the proposed system, subsystem responsibilities, and interfaces. Those were useful for making decisions when everyone was on a call and to document the final design specifications. What I underestimated was the distance between a person understanding a presentation and that person’s agent having the context needed to implement its part consistently.
 
 I had built a PowerPoint for people, but never translated it into something their agents could use. I should have checked the architecture and decisions into Git alongside clear instructions for the agents, then added checks to ensure the implementations followed that guidance. Instead, I left too much of the connection between the presentation and the code up to each contributor’s workflow.
 
@@ -53,10 +53,6 @@ A schema can tell an agent that a field is a Boolean. It cannot, by itself, expl
 Next time, I would build more of the architectural context into the repository before parallel development got underway. That would include diagrams maintained in Mermaid or D2, a prepared top-level `AGENTS.md`, and contracts with explicit definitions and examples of expected behavior. The slides would still have a purpose, but they would point back to material that contributors and their agents could use during development.
 
 For many of you who work frequently with agentic workflows, this may seem obvious. My primary goal was to document the decisions and boundaries without being too prescriptive about people’s workflows. The distinction I was missing is that people and agents experience constraints differently. Prescribing a human’s workflow can feel like micromanagement. Prescribing an agent’s workflow is optimization: clear context and firm boundaries keep it from losing time re-deriving decisions we had already made.
-
-I would also make oversight more deliberate. A team-level agentic reviewer could examine changes across subsystems, with a wider view than an agent implementing one component. Quality gates could check that publishers and consumers still agree on their contracts and that changes respect the intended development boundaries.
-
-Those checks would only be as good as the expectations we gave them. An ambiguous requirement can survive a passing test if the test encodes the same assumption. The work starts with making the meaning explicit, then using review and tests to keep the implementations aligned with it.
 
 ## Someone has to own the whole timeline
 
